@@ -115,7 +115,26 @@ Run database invitation checks against your configured replica set with
 These create uniquely named temporary records, mock email delivery, and clean up
 their own records afterward. The normal test run skips database integration.
 
-## Commands
+## Wedding events
+
+Admins and Managers can create, edit, and remove ceremonies at `/app/events`.
+Times are entered/displayed in Asia/Kolkata and stored in UTC. End time, venue,
+address, and notes are optional; overnight events require an explicit end date.
+Removal archives the event, preserving records for future references. The dashboard
+shows live wedding details, event counts, and upcoming ceremonies; other planning
+sections remain labelled sample data.
+
+`tests/events-browser.mjs` exercises the production build in Chrome against a
+uniquely named temporary `mmm_events_e2e_*` database on the configured MongoDB
+server. It never writes to the configured app database and drops only its own test
+database afterward. The database account must allow creating/dropping that test
+database. Run `npm run build` first, then run
+`PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node tests/events-browser.mjs`.
+Install Playwright separately for this optional check. `CHROME_PATH` overrides the
+default macOS Chrome executable; `EVENTS_TEST_PORT` overrides port 3101.
+Screenshots are written to `/tmp/mmm-events-*-verified.png`.
+
+## Development commands
 
 ```bash
 npm run dev        # Start the development server
