@@ -8,5 +8,5 @@ const compat = new FlatCompat({ baseDirectory: projectRoot });
 
 export default defineConfig([
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-  globalIgnores([".next/**", "coverage/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".next-dev/**", "coverage/**", "next-env.d.ts"]),
 ]);

@@ -121,8 +121,8 @@ Admins and Managers can create, edit, and remove ceremonies at `/app/events`.
 Times are entered/displayed in Asia/Kolkata and stored in UTC. End time, venue,
 address, and notes are optional; overnight events require an explicit end date.
 Removal archives the event, preserving records for future references. The dashboard
-shows live wedding details, event counts, and upcoming ceremonies; other planning
-sections remain labelled sample data.
+shows live wedding details, event counts, upcoming ceremonies, and task data;
+unfinished planning sections remain labelled sample data.
 
 `tests/events-browser.mjs` exercises the production build in Chrome against a
 uniquely named temporary `mmm_events_e2e_*` database on the configured MongoDB
@@ -133,6 +133,25 @@ database. Run `npm run build` first, then run
 Install Playwright separately for this optional check. `CHROME_PATH` overrides the
 default macOS Chrome executable; `EVENTS_TEST_PORT` overrides port 3101.
 Screenshots are written to `/tmp/mmm-events-*-verified.png`.
+
+## Wedding tasks
+
+Admins and Managers can manage tasks at `/app/tasks`, including optional event
+links, member assignments, due dates, priorities, and completion status. All Tasks,
+My Tasks, Completed, filters, and pagination use the current wedding's records.
+Due dates are calendar dates displayed consistently across browser timezones;
+overdue labels use the current date in Asia/Kolkata. Removing a task permanently
+deletes only that task. Archived events and removed members display as unavailable
+on existing tasks, which can be reassigned or cleared. The dashboard shows live
+completion totals and the next four pending duties, with working task actions.
+
+After `npm run build`, run
+`PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node tests/tasks-browser.mjs`
+for Chrome checks covering CRUD, filters, dashboard integration, access isolation,
+historical references, and hydration. Like the event checks, this uses and drops
+only a unique temporary `mmm_tasks_e2e_*` database. `TASKS_TEST_PORT` overrides port
+3110, and `CHROME_PATH` overrides the Chrome executable. Screenshots are written
+to `/tmp/mmm-tasks-*-verified.png`.
 
 ## Development commands
 
