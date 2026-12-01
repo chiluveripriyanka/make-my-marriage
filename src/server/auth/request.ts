@@ -6,7 +6,15 @@ import { connectToDatabase } from "@/server/database";
 
 export function checkOrigin(request: Request) {
   const expected = new URL(process.env.APP_URL || request.url).origin;
-  if (request.headers.get("origin") !== expected) throw new ApiError(403, "Request origin not allowed");
+  const origin = request.headers.get("origin");
+  if (origin === expected) return;
+  // Next dev may choose another port when 3000 is occupied. Only trust the
+  // actual loopback request origin in development, never forwarded headers.
+  const target = new URL(request.url);
+  if (process.env.NODE_ENV === "development" &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname) &&
+      origin === target.origin) return;
+  throw new ApiError(403, "Request origin not allowed");
 }
 
 async function consumeAllowance(scope: string, maximum: number) {

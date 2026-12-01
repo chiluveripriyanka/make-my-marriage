@@ -1233,6 +1233,15 @@ They are leaf-level operational data and are not required as a dependency by oth
 
 # 41. Guests Collection
 
+**Current implementation (Guest List increment, November 2026):** the approved
+Stitch flow uses one record per individual person, with `name`, optional `phone`
+and `email`, required `side` (`BRIDE`, `GROOM`, `BOTH`), optional `familyGroup`, and
+`invitedEventIds`. A family/group is only a label. Guest totals count people, with
+Both counted separately from Bride and Groom. Invitation tokens, party capacity,
+and RSVP are deferred; the invitation-oriented proposal below is future design,
+not the currently implemented Guest List contract. Its token-at-creation and
+party-count instructions do not apply to this increment.
+
 ## Collection
 
 ```text

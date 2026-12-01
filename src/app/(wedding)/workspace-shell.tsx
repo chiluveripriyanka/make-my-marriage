@@ -8,7 +8,7 @@ import "./workspace.css";
 const groups = [
   { title: "Overview", items: [["Dashboard", "◫", "/app"]] },
   { title: "Planning", items: [["Events", "▦", "/app/events"], ["Tasks", "☷", "/app/tasks"]] },
-  { title: "Guests", items: [["Guest List", "♧", ""], ["Invitations & RSVP", "✉", ""]] },
+  { title: "Guests", items: [["Guest List", "♧", "/app/guests"], ["Invitations & RSVP", "✉", ""]] },
   { title: "Finance & Vendors", items: [["Expenses", "▣", ""], ["My Vendors", "▤", ""], ["Discover Vendors", "◎", ""]] },
   { title: "Wedding Experience", items: [["Wedding Website", "⊕", ""], ["Gallery", "▧", ""], ["Livestream", "▷", ""]] },
   { title: "Settings", items: [["Wedding Details", "☷", "/app/settings/wedding"], ["Wedding Members", "♧", "/app/settings/members"]] },

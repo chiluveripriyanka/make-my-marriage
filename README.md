@@ -153,6 +153,29 @@ only a unique temporary `mmm_tasks_e2e_*` database. `TASKS_TEST_PORT` overrides 
 3110, and `CHROME_PATH` overrides the Chrome executable. Screenshots are written
 to `/tmp/mmm-tasks-*-verified.png`.
 
+## Wedding guests
+
+The Guest List at `/app/guests` follows the approved individual-person design:
+one record is one person, and an optional family/group label does not add extra
+headcount. Admins and Managers can add, edit, and remove guests, record optional
+phone/email details, choose Bride/Groom/Both affiliation, and link existing events.
+Shared household contact details are allowed. Search covers name, phone, email,
+and family/group; side/event filters combine with search and eight-row pagination.
+Dashboard guest totals and side counts use saved records. Removing one guest leaves
+other family members and wedding events unchanged. Existing archived event links
+remain visible as unavailable and can be kept or cleared when editing.
+
+Invitation sending, tokens, RSVP, import, and party-size management are deferred.
+The individual-person contract supersedes the older party/invitation proposal in
+the database design for this increment. Guests are not authenticated workspace members.
+
+After `npm run build`, run
+`PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node tests/guests-browser.mjs`.
+This optional Chrome check creates and drops only its unique `mmm_guests_e2e_*`
+database, covering guest flows, access controls, dashboard counts, and CSS loading
+after navigation. `GUESTS_TEST_PORT` overrides port 3111; `CHROME_PATH` overrides
+the Chrome executable. Screenshots are saved to `/tmp/mmm-guests-*-verified.png`.
+
 ## Development commands
 
 ```bash
